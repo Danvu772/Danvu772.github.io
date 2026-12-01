@@ -279,6 +279,135 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="section-3" class="level1">
 <h1>──────────────────────────────────────────────</h1>
+</section>
+<section id="section-4" class="level1">
+<h1>──────────────────────────────────────────────</h1>
+</section>
+<section id="capacitive-hydration-sensing-measurement-science-thesis-july-2026" class="level1">
+<h1>Capacitive Hydration Sensing — Measurement Science Thesis (July 2026)</h1>
+</section>
+<section id="section-5" class="level1">
+<h1>──────────────────────────────────────────────</h1>
+</section>
+<section id="state-active.-this-is-the-current-research-direction." class="level1">
+<h1>State: Active. This is the current research direction.</h1>
+</section>
+<section id="dan-reframed-from-sensor-development-to-measurement-science" class="level1">
+<h1>Dan reframed from “sensor development” to “measurement science” —</h1>
+</section>
+<section id="the-sensor-exists-postdoc-is-building-one-the-novel-contribution" class="level1">
+<h1>the sensor exists (postdoc is building one), the novel contribution</h1>
+</section>
+<section id="is-characterizing-and-canceling-confounds-on-a-moving-human-body." class="level1">
+<h1>is characterizing and canceling confounds on a moving human body.</h1>
+<section id="core-framing-hallway-pitch" class="level2">
+<h2 class="anchored" data-anchor-id="core-framing-hallway-pitch">Core Framing (Hallway Pitch)</h2>
+<p>“Body proximity puts parasitic capacitance on capacitive sensors that nobody in our field accounts for. Existing papers bench-test with the subject seated, so the confound disappears by protocol. I characterize where it comes from — body-ground coupling, contact pressure, sweat — and design a measurement architecture that cancels it. The postdoc’s sensor is the platform. The confound is the problem. This is measurement science, not a new material.”</p>
+</section>
+<section id="the-confound-model-three-layers" class="level2">
+<h2 class="anchored" data-anchor-id="the-confound-model-three-layers">The Confound Model (Three Layers)</h2>
+<ol type="1">
+<li>Body-to-ground capacitance C_B (100 pF - nF, varies with posture, shoes, environment)</li>
+<li>Contact pressure variation (strap tension, motion, 40% variance from probe pressure alone)</li>
+<li>Endosomatic sweat gland potentials (-50 to -70 mV ductal, SNS-driven, phasic 10-20 mV) All three vary independently of SC hydration. A capacitive sensor measures all three superimposed on the SC dielectric signal. Characterizing and separating them is the work.</li>
+</ol>
+</section>
+<section id="the-sweat-electrode-confound-additional" class="level2">
+<h2 class="anchored" data-anchor-id="the-sweat-electrode-confound-additional">The Sweat Electrode Confound (Additional)</h2>
+<p>Sweat (ionic, ~50 mM NaCl) creates a parallel resistive path (Rsol) between IDE fingers AND a double-layer capacitance (Cdl) at the electrode interface. Below ~100 kHz: Cdl dominates. 100 kHz-1 MHz: ionic conduction dominates. Above 1 MHz: dielectric polarization dominates. Hioki’s Cp reading at 100 kHz on sweaty skin is a fiction — the parallel-equivalent model lumps Rsol into Cp. Fix: operate at 1-5 MHz for dielectric-weighted signal. Or waterproof the sensor and eliminate the ionic bridge entirely. Key paper: Korek et al.&nbsp;2024, Biosensors.</p>
+</section>
+<section id="the-sweat-solution" class="level2">
+<h2 class="anchored" data-anchor-id="the-sweat-solution">The Sweat Solution</h2>
+<p>Waterproof the sensor with a thin film (PET, 25 µm). Sweat can’t bridge the IDE fingers → no Rsol, no Cdl artifact. Sweat still affects SC hydration through skin absorption (desired signal). Sweat gland endosomatic potential still couples through skin (weak, separable by timescale). This eliminates one confound class at the hardware level before any signal processing.</p>
+</section>
+<section id="the-differential-sensor-architecture" class="level2">
+<h2 class="anchored" data-anchor-id="the-differential-sensor-architecture">The Differential Sensor Architecture</h2>
+<p>Two IDCs on one Kapton strip, same fabrication run. One exposed (measures SC + C_B + pressure), one covered with thin plastic film. Same body site, same strap, same environment. C_B is truly common-mode (both sensors route through the same body-to-ground path). Subtraction cancels C_B and pressure. SC signal is attenuated at the covered sensor (α fraction leaks through film) but the attenuation is constant and calibratable.</p>
+<p>Better approach under consideration: same-penetration vs.&nbsp;different-penetration geometry pair (different W/G spacing), both exposed. Two equations, two unknowns (SC_hydration, C_B). No extra material layer → better coupling matching. Calibrate gain ratios via external wetting protocol.</p>
+</section>
+<section id="what-dan-discovered-be-precise" class="level2">
+<h2 class="anchored" data-anchor-id="what-dan-discovered-be-precise">What Dan Discovered (Be Precise)</h2>
+<ul>
+<li>Observed: human body proximity changes DPV sensor capacitance. Postdoc called it drift. It wasn’t.</li>
+<li>NOT a discovery of new physics. C_B is well-studied in HCI (Zimmerman 1995), bioimpedance (Aliau-Bonet 2013), and touch sensing (TI CapTIvate).</li>
+<li>IS novel: nobody in capacitive hydration literature has characterized C_B as a confound. Not one of 11 surveyed papers mentions it. The confound is eliminated by benchtop protocol, not by measurement design.</li>
+<li>The reframing (confound → hydration signal) is genuinely novel. Nobody has proposed using C_B as a hydration proxy.</li>
+<li>The decomposition of the composite confound into constituent sources is the next step. Dan observed the composite exists. Now characterize it.</li>
+</ul>
+</section>
+<section id="postdoc-situation-july-14-2026" class="level2">
+<h2 class="anchored" data-anchor-id="postdoc-situation-july-14-2026">Postdoc Situation (July 14, 2026)</h2>
+<p>The postdoc is working on an SC hydration sensor internally. This is OK — Dan’s lane is measurement architecture and confound characterization, not sensor material development. Distinct papers: - Postdoc: single-sensor SC hydration characterization (benchtop, Corneometer) - Dan: confound identification + differential cancellation architecture (moving body, C_B + pressure + sweat separation)</p>
+<p>Co-authorship rule: if joint experiment with postdoc’s sensor, they get co-authorship on that data. Dan remains first author. Avoid piggybacking on postdoc’s calibration — collect independent validation data.</p>
+</section>
+<section id="thesis-arc" class="level2">
+<h2 class="anchored" data-anchor-id="thesis-arc">Thesis Arc</h2>
+<ol type="1">
+<li>Observe composite confound (done — DPV sensor, body proximity)</li>
+<li>Isolate individual sources through controlled experiment (external wetting → C_B variation → sweat induction, in sequence)</li>
+<li>Demonstrate measurement architecture that cancels dominant confounds (differential pair, frequency-selective readout, waterproofing)</li>
+<li>Validate on real human subjects (Phase B and C)</li>
+</ol>
+<p>Three papers: - Confound characterization (identify C_B/pressure/sweat contributions) - Differential cancellation architecture (the reference sensor design) - ML-based confound compensation for the time-varying residual</p>
+</section>
+<section id="experiment-plan" class="level2">
+<h2 class="anchored" data-anchor-id="experiment-plan">Experiment Plan</h2>
+<p>Location: ~/Documents/Ray_Research_Lab/phd_ideas/hydration-experiment-plan.md Three conditions, one subject, ~3 hours: dry baseline → mist → soaked. Sensor: LIG IDE on Kapton, 200 µm W/G, 20 fingers, ~20×10 mm active area. Readout: Hioki IM3536 (4 Hz-8 MHz), Cp-D mode, sweep 100 Hz-5 MHz every 5s. Primary metric: Cp at 100 kHz-5 MHz vs time after external wetting. Success: monotonic capacitance decay with amplitude ≥5× noise floor.</p>
+<p>Fabrication checklist: test-fire CO2 laser on scrap Kapton → fabricate 3 sensors → validate on benchtop (air Cp, finger touch test) → write Hioki logging script → collect dry baseline → run protocol.</p>
+<p>Sweat gland controls: volar forearm only (no palm), mental arithmetic stress check (count backwards by 7 for 30s), spontaneous fluctuation count during baseline, no caffeine 2h prior, room temp 21-23°C.</p>
+<p>Waterproofing test (separate, can run same session): cover sensor with thin PET film, repeat wetting protocol. Covered sensor should show flat trace while exposed sensor shows the hydration decay. This validates the differential architecture.</p>
+</section>
+<section id="deep-research-base" class="level2">
+<h2 class="anchored" data-anchor-id="deep-research-base">Deep Research Base</h2>
+<p>Location: ~/Documents/Ray_Research_Lab/phd_ideas/capacitive-hydration-deep-research.md (120+ papers, 57 IEEE citations, full reference list with DOIs) 15 JSON files in: dan-docs/capacitive-hydration-research/results/ Blog post: https://danvu772.github.io/blog/hydration-capacitance-research.html</p>
+</section>
+<section id="key-references-cite-these" class="level2">
+<h2 class="anchored" data-anchor-id="key-references-cite-these">Key References (Cite These)</h2>
+<ul>
+<li>Gabriel et al.&nbsp;1996 (Phys Med Biol) — skin dielectric Cole-Cole model</li>
+<li>Björklund et al.&nbsp;2013 (Biophys J) — SC sorption isotherm + dielectric</li>
+<li>Martinsen &amp; Grimnes 2001 (Dermatology) — EDA ≠ capacitive SC hydration</li>
+<li>Malnati et al.&nbsp;2021 (Sensors) — SC swelling COMSOL model</li>
+<li>Mamishev et al.&nbsp;2004 (Proc IEEE) — fringing field penetration depth ∝ λ</li>
+<li>Aliau-Bonet &amp; Pallàs-Areny 2013 (IEEE TIM) — C_B estimation methods</li>
+<li>Grosse-Puppendahl et al.&nbsp;2016 (MobiSys) — Platypus: body capacitance biometric (98.3%)</li>
+<li>Siyoucef et al.&nbsp;2025 (IEEE Sensors J) — FDC2114 finger-touch hydration</li>
+<li>Korek et al.&nbsp;2024 (Biosensors) — IDE EIS with electrolytes, equivalent circuit</li>
+<li>Boucsein et al.&nbsp;2012 (Psychophysiology) — EDA publication recommendations</li>
+<li>Pires et al.&nbsp;2016 (Clin Cosmet Investig Dermatol) — n=1339 SC moisture study</li>
+</ul>
+</section>
+<section id="lab-equipment" class="level2">
+<h2 class="anchored" data-anchor-id="lab-equipment">Lab Equipment</h2>
+<ul>
+<li>Hioki IM3536 LCR meter (4 Hz - 8 MHz, USB scriptable, Cp-D mode)</li>
+<li>CO2 laser cutter (10.6 µm) for LIG fabrication</li>
+<li>Kapton (125 µm PI film) — need to acquire</li>
+<li>Vernier GoDirect force gauge (contact pressure monitoring)</li>
+<li>LIG standard parameters: 200 µm W/G, 20 fingers, start at 10% laser power on scrap</li>
+</ul>
+</section>
+<section id="next-actions-priority-order" class="level2">
+<h2 class="anchored" data-anchor-id="next-actions-priority-order">Next Actions (Priority Order)</h2>
+<ol type="1">
+<li>Acquire Kapton film, test-fire CO2 laser, fabricate first LIG sensor</li>
+<li>Write Python data logger for Hioki IM3536 (USB SCPI commands known)</li>
+<li>Validate sensor on benchtop (air Cp, finger touch test)</li>
+<li>Run external wetting protocol (spray water → measure Cp decay)</li>
+<li>Draft one-pager for August Ray meeting (problem statement + pilot data + two-paper plan)</li>
+<li>Waterproof sensor test (PET film cover, validate ionic isolation)</li>
+<li>Fabricate matched pair, run differential C_B cancellation experiment</li>
+</ol>
+</section>
+</section>
+<section id="section-6" class="level1">
+<h1>──────────────────────────────────────────────</h1>
+</section>
+<section id="end-capacitive-hydration-context" class="level1">
+<h1>(end capacitive hydration context)</h1>
+</section>
+<section id="section-7" class="level1">
+<h1>──────────────────────────────────────────────</h1>
 <section id="commands" class="level2">
 <h2 class="anchored" data-anchor-id="commands">Commands</h2>
 <ul>

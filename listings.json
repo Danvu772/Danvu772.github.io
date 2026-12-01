@@ -1,5 +1,18 @@
 [
   {
+    "listing": "/blog/index.html",
+    "items": [
+      "/blog/multi-agent-orchestration.html",
+      "/blog/hydration-capacitance-research.html",
+      "/blog/meme-bot.html",
+      "/blog/ride-quality-analysis.html"
+    ]
+  },
+  {
+    "listing": "/coursework/index.html",
+    "items": []
+  },
+  {
     "listing": "/research/index.html",
     "items": [
       "/research/bluetooth-receiver.html",
@@ -8,18 +21,6 @@
       "/research/pump-automation.html",
       "/research/transformer-based-compression.html",
       "/research/credit-risk-svm.html"
-    ]
-  },
-  {
-    "listing": "/coursework/index.html",
-    "items": []
-  },
-  {
-    "listing": "/blog/index.html",
-    "items": [
-      "/blog/hydration-capacitance-research.html",
-      "/blog/meme-bot.html",
-      "/blog/ride-quality-analysis.html"
     ]
   }
 ]
